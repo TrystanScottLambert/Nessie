@@ -131,12 +131,12 @@ RedshiftCatalog <- R6::R6Class("RedshiftCatalog",
       max_on_sky_radius <- self$cosmology$virial_radius(max_stellar_mass, self$redshift_array)
       too_wide <-  gal_rad > max_on_sky_radius
       gal_rad[too_wide] <- max_on_sky_radius[too_wide]
-      linking_lengths_pos <- gal_rad/(self$cosmology$h * co_dists)
+      linking_lengths_pos <- gal_rad/co_dists
 
       # Calculating the line-of-sight linking lengths
       R <- r0 * (1 + self$redshift_array) /
         (sqrt(self$cosmology$omega_m * (1 + self$redshift_array)^3 + self$cosmology$omega_lambda))
-      linking_lengths_los <- (gal_rad * R)/self$cosmology$h
+      linking_lengths_los <- gal_rad * R
       max_los_distances <- self$cosmology$velocity_dispersion(max_stellar_mass, self$redshift_array) * (1 + self$redshift_array) / self$cosmology$h0_grow(self$redshift_array)
       too_far <- linking_lengths_los > max_los_distances
       linking_lengths_los[too_far] <- max_los_distances[too_far]
